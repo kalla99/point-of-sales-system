@@ -1,19 +1,22 @@
 package com.pos.service;
 
 import com.pos.entity.Product;
-import com.pos.repository.ProductRepository;
+import com.pos.repository.ProductRepository; // Harus sesuai dengan folder baru
+import java.util.List;
 
 public class ProductService {
     private ProductRepository repo = new ProductRepository();
 
-    public void saveProduct(Product p) {
-        // Validasi
-        if (p.getPrice() < 0) {
+    public List<Product> getAllProducts() {
+        return repo.findAll();
+    }
+
+    public void saveProduct(Product product) {
+        if (product.getPrice() < 0) {
             throw new IllegalArgumentException("Harga tidak boleh negatif!");
         }
-        // Simpan
         try {
-            repo.add(p);
+            repo.add(product);
         } catch (Exception e) {
             e.printStackTrace();
         }
